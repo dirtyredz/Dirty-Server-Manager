@@ -1,4 +1,4 @@
-<style type="text/css">
+ <style type="text/css">
   tbody{
     background-color: #315683;
     font-size: 25px;
@@ -58,6 +58,7 @@ Click Column Head to sort.
     <th>PlayTime</th>
     <th>LastSeen</th>
     <th>Group</th>
+    <th>Alliance</th>
     <th>Net Worth</th>
     <?php
         if($Data['AccessGranted']) {
@@ -91,6 +92,24 @@ Click Column Head to sort.
       echo '<td>'.$hours.':'.$mins.':'.$secs.'</td>';
       echo '<td>'.$value['LastSeen'].'</td>';
       echo '<td>'.$value['Group'].'</td>';
+      $AllianceID = base_convert(implode('',array_reverse(str_split($value['Alliance'],2))),16,10);
+      $HasAllianceName = false;
+      if($AllianceID != 0){
+        foreach ($Data['AllianceData'] as $AllianceKey => $AllianceArray) {
+          if($AllianceArray['ID'] == $AllianceID){
+            echo '<td>'.$AllianceArray['Name'].'</td>';
+            $HasAllianceName = true;
+            break;
+          }
+        }
+        if(!$HasAllianceName){
+          echo '<td style="color: rgba(255,255,255,0.3);">-Error-</td>';
+        }
+      }else{
+        echo '<td></td>';
+      }
+
+
       $Money = base_convert(implode('',array_reverse(str_split($value['Money'],2))),16,10);
       $Iron = base_convert(implode('',array_reverse(str_split($value['Iron'],2))),16,10);
       $Titanium = base_convert(implode('',array_reverse(str_split($value['Titanium'],2))),16,10);
