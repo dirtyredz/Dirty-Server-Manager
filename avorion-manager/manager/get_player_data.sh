@@ -12,7 +12,7 @@ COMMAND_DESCRIPTION="Parses through all player files."
 if [ "${DisplayDescription}" == "true" ]; then
   DynamicEcho "$COMMAND_NAME"
   DynamicEcho "$COMMAND_DESCRIPTION"
-  LoadFile "core_exit.sh"
+  LoadFile "core_exit"
 fi
 
 #Log to manager.log
@@ -69,7 +69,7 @@ for file in ${GalaxyDirectoryPath}${GALAXY}/players/player_*; do
   if [ "${StartingPositionName}" ]; then
     ID=$(echo $OriginalFile | sed -e 's/.*_//g' -e 's/.dat.*//g')
     Name=$(xxd -ps -l 50 -seek ${StartingPositionName} "${file}" | xxd -r -p | head -n1 | sed -e 's/\$/\\$/g' -e 's/\"/\\"/g' )
-    LoadFile "admin_parser.sh" "${Name}"
+    LoadFile "admin_parser" "${Name}"
     Group="$GroupName"
     LastSeenConsole=$(grep -m 1 -e "${Name} joined" console.log)
     LastSeen='Unkown'

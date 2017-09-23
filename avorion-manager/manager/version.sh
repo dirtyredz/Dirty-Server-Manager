@@ -12,7 +12,7 @@ COMMAND_DESCRIPTION="Returns the managers current version"
 if [ "${DisplayDescription}" == "true" ]; then
   DynamicEcho "$COMMAND_NAME"
   DynamicEcho "$COMMAND_DESCRIPTION"
-  LoadFile "core_exit.sh"
+  LoadFile "core_exit"
 fi
 
 echo ${VERSION}
